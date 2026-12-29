@@ -3827,3 +3827,5 @@ def heatmap(
         self._rollback(checkpoint)
         raise
     return self
+
+from ._categorical_ext import dumbbell, slope, strip, swarm  # noqa: E402, F401

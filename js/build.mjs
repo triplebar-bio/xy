@@ -11,7 +11,7 @@
 //   standalone.js — IIFE bundle exposing `window.xy`, inlined by
 //                   `Figure.to_html()` into static HTML exports
 // Steps: tsc typecheck → shader-convention lint → vite build (×2 formats).
-import { readFileSync, mkdirSync } from "node:fs";
+import { readFileSync, mkdirSync, copyFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
@@ -124,4 +124,7 @@ async function buildBundles(outDir) {
 
 mkdirSync(staticDir, { recursive: true });
 await buildBundles(staticDir);
-console.log("built minified static/index.js and static/standalone.js with vite");
+const npmDistDir = join(root, "npm", "dist");
+mkdirSync(npmDistDir, { recursive: true });
+copyFileSync(join(staticDir, "index.js"), join(npmDistDir, "index.js"));
+console.log("built minified static/index.js, static/standalone.js, and npm/dist/index.js with vite");

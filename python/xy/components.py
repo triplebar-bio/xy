@@ -95,6 +95,8 @@ __all__ = [
     "column_chart",
     "contour",
     "contour_chart",
+    "dumbbell",
+    "dumbbell_chart",
     "ecdf",
     "ecdf_chart",
     "error_band",
@@ -135,6 +137,8 @@ __all__ = [
     "scatter_chart",
     "segments",
     "segments_chart",
+    "slope",
+    "slope_chart",
     "spring",
     "stairs",
     "stairs_chart",
@@ -142,7 +146,11 @@ __all__ = [
     "stem_chart",
     "step",
     "step_chart",
+    "strip",
+    "strip_chart",
     "structural_probe",
+    "swarm",
+    "swarm_chart",
     "text",
     "theme",
     "theta_axis",
@@ -1757,6 +1765,204 @@ def box(
             "whisker_style": _mark_style_dict(whisker_style, "box whisker_style"),
             "median_style": _mark_style_dict(median_style, "box median_style"),
             "outlier_style": _mark_style_dict(outlier_style, "box outlier_style"),
+            "x_axis": x_axis,
+            "y_axis": y_axis,
+        },
+    )
+
+
+def strip(
+    values: Union[str, ArrayLike, None] = None,
+    *,
+    data: TableLike = None,
+    x: Union[str, ArrayLike, None] = None,
+    group: Union[str, ArrayLike, None] = None,
+    name: Optional[str] = None,
+    color: Optional[str] = None,
+    jitter: float = 0.22,
+    seed: int = 0,
+    size: float = 5.0,
+    opacity: float = 0.8,
+    orientation: str = "vertical",
+    symbol: str = "circle",
+    show_mean: bool = True,
+    mean_color: Optional[str] = None,
+    mean_width: float = 2.0,
+    mean_span: float = 0.28,
+    style: Optional[dict[str, StyleValue]] = None,
+    class_name: Optional[str] = None,
+    x_axis: str = "x",
+    y_axis: str = "y",
+) -> Mark:
+    """Grouped jittered strip plot mark with optional mean bars."""
+    return Mark(
+        kind="strip",
+        x=values,
+        data=data,
+        name=name,
+        class_name=class_name,
+        style=_mark_style_dict(style, "strip style"),
+        props={
+            "x": x,
+            "group": group,
+            "color": color,
+            "jitter": jitter,
+            "seed": seed,
+            "size": size,
+            "opacity": opacity,
+            "orientation": orientation,
+            "symbol": symbol,
+            "show_mean": show_mean,
+            "mean_color": mean_color,
+            "mean_width": mean_width,
+            "mean_span": mean_span,
+            "x_axis": x_axis,
+            "y_axis": y_axis,
+        },
+    )
+
+
+def swarm(
+    values: Union[str, ArrayLike, None] = None,
+    *,
+    data: TableLike = None,
+    x: Union[str, ArrayLike, None] = None,
+    group: Union[str, ArrayLike, None] = None,
+    name: Optional[str] = None,
+    color: Optional[str] = None,
+    max_width: float = 0.38,
+    point_radius: float = 0.04,
+    seed: int = 0,
+    size: float = 5.0,
+    opacity: float = 0.85,
+    orientation: str = "vertical",
+    symbol: str = "circle",
+    show_mean: bool = True,
+    mean_color: Optional[str] = None,
+    mean_width: float = 2.0,
+    mean_span: float = 0.28,
+    style: Optional[dict[str, StyleValue]] = None,
+    class_name: Optional[str] = None,
+    x_axis: str = "x",
+    y_axis: str = "y",
+) -> Mark:
+    """Grouped collision-free beeswarm plot mark."""
+    return Mark(
+        kind="swarm",
+        x=values,
+        data=data,
+        name=name,
+        class_name=class_name,
+        style=_mark_style_dict(style, "swarm style"),
+        props={
+            "x": x,
+            "group": group,
+            "color": color,
+            "max_width": max_width,
+            "point_radius": point_radius,
+            "seed": seed,
+            "size": size,
+            "opacity": opacity,
+            "orientation": orientation,
+            "symbol": symbol,
+            "show_mean": show_mean,
+            "mean_color": mean_color,
+            "mean_width": mean_width,
+            "mean_span": mean_span,
+            "x_axis": x_axis,
+            "y_axis": y_axis,
+        },
+    )
+
+
+def slope(
+    left: Union[str, ArrayLike, None] = None,
+    right: Union[str, ArrayLike, None] = None,
+    *,
+    data: TableLike = None,
+    labels: Union[str, Sequence[str], None] = None,
+    columns: tuple[str, str] = ("Before", "After"),
+    name: Optional[str] = None,
+    color: Optional[str] = None,
+    up_color: str = "#1baf7a",
+    down_color: str = "#c2410c",
+    line_width: float = 1.6,
+    marker_size: float = 6.0,
+    opacity: float = 0.9,
+    style: Optional[dict[str, StyleValue]] = None,
+    class_name: Optional[str] = None,
+    x_axis: str = "x",
+    y_axis: str = "y",
+) -> Mark:
+    """Paired two-column slope comparison mark."""
+    return Mark(
+        kind="slope",
+        x=left,
+        y=right,
+        data=data,
+        name=name,
+        class_name=class_name,
+        style=_mark_style_dict(style, "slope style"),
+        props={
+            "labels": labels,
+            "columns": columns,
+            "color": color,
+            "up_color": up_color,
+            "down_color": down_color,
+            "line_width": line_width,
+            "marker_size": marker_size,
+            "opacity": opacity,
+            "x_axis": x_axis,
+            "y_axis": y_axis,
+        },
+    )
+
+
+def dumbbell(
+    categories: Union[str, ArrayLike, None] = None,
+    start: Union[str, ArrayLike, None] = None,
+    end: Union[str, ArrayLike, None] = None,
+    *,
+    data: TableLike = None,
+    name: Optional[str] = None,
+    start_label: str = "Start",
+    end_label: str = "End",
+    start_color: Optional[str] = None,
+    end_color: Optional[str] = None,
+    line_color: str = "#6e7681",
+    line_width: float = 2.0,
+    marker_size: float = 8.0,
+    opacity: float = 0.95,
+    orientation: str = "horizontal",
+    start_symbol: str = "circle",
+    end_symbol: str = "circle",
+    style: Optional[dict[str, StyleValue]] = None,
+    class_name: Optional[str] = None,
+    x_axis: str = "x",
+    y_axis: str = "y",
+) -> Mark:
+    """Paired dumbbell range comparison mark."""
+    return Mark(
+        kind="dumbbell",
+        x=categories,
+        y=start,
+        data=data,
+        name=name,
+        class_name=class_name,
+        style=_mark_style_dict(style, "dumbbell style"),
+        props={
+            "end": end,
+            "start_label": start_label,
+            "end_label": end_label,
+            "start_color": start_color,
+            "end_color": end_color,
+            "line_color": line_color,
+            "line_width": line_width,
+            "marker_size": marker_size,
+            "opacity": opacity,
+            "orientation": orientation,
+            "start_symbol": start_symbol,
+            "end_symbol": end_symbol,
             "x_axis": x_axis,
             "y_axis": y_axis,
         },
@@ -6690,6 +6896,94 @@ def _apply_violin(fig: Figure, m: Mark, data: Any) -> None:
     )
 
 
+def _apply_strip(fig: Figure, m: Mark, data: Any) -> None:
+    x = m.props["x"]
+    group = m.props["group"]
+    fig.strip(
+        _resolve(data, m.x, context=f"{m.kind}.values"),
+        x=_resolve(data, x, context=f"{m.kind}.x") if isinstance(x, str) else x,
+        group=_resolve(data, group, context=f"{m.kind}.group") if isinstance(group, str) else group,
+        name=m.name,
+        color=m.props["color"],
+        jitter=m.props["jitter"],
+        seed=m.props["seed"],
+        size=m.props["size"],
+        opacity=m.props["opacity"],
+        orientation=m.props["orientation"],
+        symbol=m.props["symbol"],
+        show_mean=m.props["show_mean"],
+        mean_color=m.props["mean_color"],
+        mean_width=m.props["mean_width"],
+        mean_span=m.props["mean_span"],
+        style=m.style,
+    )
+
+
+def _apply_swarm(fig: Figure, m: Mark, data: Any) -> None:
+    x = m.props["x"]
+    group = m.props["group"]
+    fig.swarm(
+        _resolve(data, m.x, context=f"{m.kind}.values"),
+        x=_resolve(data, x, context=f"{m.kind}.x") if isinstance(x, str) else x,
+        group=_resolve(data, group, context=f"{m.kind}.group") if isinstance(group, str) else group,
+        name=m.name,
+        color=m.props["color"],
+        max_width=m.props["max_width"],
+        point_radius=m.props["point_radius"],
+        seed=m.props["seed"],
+        size=m.props["size"],
+        opacity=m.props["opacity"],
+        orientation=m.props["orientation"],
+        symbol=m.props["symbol"],
+        show_mean=m.props["show_mean"],
+        mean_color=m.props["mean_color"],
+        mean_width=m.props["mean_width"],
+        mean_span=m.props["mean_span"],
+        style=m.style,
+    )
+
+
+def _apply_slope(fig: Figure, m: Mark, data: Any) -> None:
+    labels = m.props["labels"]
+    fig.slope(
+        _resolve(data, m.x, context=f"{m.kind}.left"),
+        _resolve(data, m.y, context=f"{m.kind}.right"),
+        labels=_resolve(data, labels, context=f"{m.kind}.labels")
+        if isinstance(labels, str)
+        else labels,
+        columns=m.props["columns"],
+        name=m.name,
+        color=m.props["color"],
+        up_color=m.props["up_color"],
+        down_color=m.props["down_color"],
+        line_width=m.props["line_width"],
+        marker_size=m.props["marker_size"],
+        opacity=m.props["opacity"],
+        style=m.style,
+    )
+
+
+def _apply_dumbbell(fig: Figure, m: Mark, data: Any) -> None:
+    fig.dumbbell(
+        _resolve(data, m.x, context=f"{m.kind}.categories"),
+        _resolve(data, m.y, context=f"{m.kind}.start"),
+        _resolve(data, m.props["end"], context=f"{m.kind}.end"),
+        name=m.name,
+        start_label=m.props["start_label"],
+        end_label=m.props["end_label"],
+        start_color=m.props["start_color"],
+        end_color=m.props["end_color"],
+        line_color=m.props["line_color"],
+        line_width=m.props["line_width"],
+        marker_size=m.props["marker_size"],
+        opacity=m.props["opacity"],
+        orientation=m.props["orientation"],
+        start_symbol=m.props["start_symbol"],
+        end_symbol=m.props["end_symbol"],
+        style=m.style,
+    )
+
+
 def _apply_hexbin(fig: Figure, m: Mark, data: Any) -> None:
     fig.hexbin(
         _resolve_axis_values(fig, data, m.x, "x", f"{m.kind}.x"),
@@ -6949,6 +7243,10 @@ _MARK_APPLIERS: dict[str, Callable[[Figure, Mark, Any], None]] = {
     "funnel": _apply_funnel,
     "triangle_mesh": _apply_triangle_mesh,
     "violin": _apply_violin,
+    "strip": _apply_strip,
+    "swarm": _apply_swarm,
+    "slope": _apply_slope,
+    "dumbbell": _apply_dumbbell,
 }
 
 
@@ -7648,6 +7946,26 @@ def heatmap_chart(*children: Component, **props: Any) -> Chart:
 def violin_chart(*children: Component, **props: Any) -> Chart:
     """A violin chart composing `violin` marks."""
     return Chart("violin_chart", children, **props)
+
+
+def strip_chart(*children: Component, **props: Any) -> Chart:
+    """A jittered strip chart composing `strip` marks."""
+    return Chart("strip_chart", children, **props)
+
+
+def swarm_chart(*children: Component, **props: Any) -> Chart:
+    """A collision-free beeswarm chart composing `swarm` marks."""
+    return Chart("swarm_chart", children, **props)
+
+
+def slope_chart(*children: Component, **props: Any) -> Chart:
+    """A paired two-column slope chart composing `slope` marks."""
+    return Chart("slope_chart", children, **props)
+
+
+def dumbbell_chart(*children: Component, **props: Any) -> Chart:
+    """A paired dumbbell range chart composing `dumbbell` marks."""
+    return Chart("dumbbell_chart", children, **props)
 
 
 def contour_chart(*children: Component, **props: Any) -> Chart:
