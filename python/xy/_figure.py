@@ -631,6 +631,10 @@ class Figure(AnnotationsMixin, PayloadMixin):
     bar = _marks.bar
     column = _marks.column
     heatmap = _marks.heatmap
+    strip = _marks.strip
+    swarm = _marks.swarm
+    slope = _marks.slope
+    dumbbell = _marks.dumbbell
 
     def _append_segment_trace(self, *args: Any, **kwargs: Any) -> None:
         _marks._append_segment_trace(self, *args, **kwargs)
@@ -2290,6 +2294,14 @@ class Figure(AnnotationsMixin, PayloadMixin):
             custom_css=custom_css,
             animation_progress=animation_progress,
         )
+
+    def to_bundle(
+        self,
+        spec_path: str | PathLike[str],
+        bin_path: str | PathLike[str],
+    ) -> tuple[Any, Any]:
+        """Export zero-base64 finite JSON spec + raw binary payload pair."""
+        return export.to_bundle(self, spec_path, bin_path)
 
     def html(
         self,

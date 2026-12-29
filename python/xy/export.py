@@ -447,6 +447,32 @@ html,body{{margin:0;width:100%;min-height:100%;font-family:system-ui,sans-serif;
     return doc
 
 
+def to_bundle(
+    fig: "Figure",
+    spec_path: str | PathLike[str],
+    bin_path: str | PathLike[str],
+) -> tuple[Path, Path]:
+    """Export ``fig`` as a zero-base64 pair: finite JSON spec + raw binary blob.
+
+    Suitable for static or API hosting where browsers dynamically import the ESM
+    render client and fetch the two artifacts in parallel.
+    """
+    spec, blob = fig.build_payload()
+    try:
+        spec_text = json.dumps(spec, separators=(",", ":"), allow_nan=False)
+    except ValueError as exc:
+        raise ValueError(
+            "bundle metadata must be finite JSON; found NaN or infinity"
+        ) from exc
+    out_spec = Path(spec_path)
+    out_bin = Path(bin_path)
+    out_spec.parent.mkdir(parents=True, exist_ok=True)
+    out_bin.parent.mkdir(parents=True, exist_ok=True)
+    _atomic_write_text(out_spec, spec_text)
+    _atomic_write_bytes(out_bin, blob)
+    return out_spec, out_bin
+
+
 _NOTEBOOK_DIMENSION_RE = _re.compile(r"^[0-9]+(?:\.[0-9]+)?(?:px|%|vw|vh|rem|em)?$")
 
 
